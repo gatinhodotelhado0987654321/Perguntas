@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Educacional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>🎓 Quiz Educacional</h1>
+                <p class="subtitle">Entre para começar sua jornada de aprendizado!</p>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Digite seu nome" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Seleção de Nível -->
+    <div id="levelScreen" class="screen hidden">
+        <div class="container">
+            <header class="header">
+                <h1>🎓 Quiz Educacional</h1>
+                <div class="user-info">
+                    <span id="welcomeMsg"></span>
+                    <button class="btn btn-secondary btn-small" id="logoutBtn">Sair</button>
+                </div>
+            </header>
+            
+            <div class="level-selection">
+                <h2>Escolha seu Nível</h2>
+                <div class="level-cards">
+                    <div class="level-card" data-level="fundamental1">
+                        <div class="level-icon">📚</div>
+                        <h3>Ensino Fundamental I</h3>
+                        <p>1º ao 5º ano</p>
+                        <p class="level-description">Perguntas básicas de matemática, português e ciências</p>
+                        <button class="btn btn-level">Começar</button>
+                    </div>
+                    
+                    <div class="level-card" data-level="fundamental2">
+                        <div class="level-icon">📖</div>
+                        <h3>Ensino Fundamental II</h3>
+                        <p>6º ao 9º ano</p>
+                        <p class="level-description">Desafios intermediários em várias disciplinas</p>
+                        <button class="btn btn-level">Começar</button>
+                    </div>
+                    
+                    <div class="level-card" data-level="medio">
+                        <div class="level-icon">🎯</div>
+                        <h3>Ensino Médio</h3>
+                        <p>1º ao 3º ano</p>
+                        <p class="level-description">Questões avançadas e preparação para vestibular</p>
+                        <button class="btn btn-level">Começar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Quiz -->
+    <div id="quizScreen" class="screen hidden">
+        <div class="container">
+            <header class="header">
+                <h1>🎓 Quiz Educacional</h1>
+                <div class="user-info">
+                    <span id="userNameQuiz"></span>
+                    <button class="btn btn-secondary btn-small" id="backToLevels">Voltar aos Níveis</button>
+                </div>
+            </header>
+            
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h2 id="quizTitle"></h2>
+                    <div class="quiz-info">
+                        <span class="question-number">Pergunta <span id="currentQuestion">1</span> de <span id="totalQuestions">10</span></span>
+                        <span class="score">Pontuação: <span id="score">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="questionText"></h3>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+                
+                <button class="btn btn-primary" id="nextBtn" style="display: none;">Próxima Pergunta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Resultados -->
+    <div id="resultScreen" class="screen hidden">
+        <div class="container">
+            <div class="result-container">
+                <div class="result-card">
+                    <h1>🎉 Quiz Finalizado!</h1>
+                    <div class="result-score">
+                        <p>Sua pontuação:</p>
+                        <h2 id="finalScore">0</h2>
+                        <p id="resultMessage"></p>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn btn-primary" id="retryBtn">Tentar Novamente</button>
+                        <button class="btn btn-secondary" id="backToLevelsFromResult">Voltar aos Níveis</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Produzido por <strong>Wyllfred Santana</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
